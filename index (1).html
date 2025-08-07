@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Iqmat Gbemisola Akanke ❤️</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #fff0f5, #ffe4e1);
+      color: #333;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2em;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      margin-top: 40px;
+    }
+    .hidden { display: none; }
+    .buttons {
+      margin-top: 20px;
+      text-align: center;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background-color: #e75480;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #d73c68;
+    }
+    textarea {
+      width: 100%;
+      height: 60px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="page1">
+  <h1>Welcome, Iqmat Gbemisola Akanke ❤️</h1>
+  <p>This space was created just for you. A place to smile, think, laugh, and maybe feel a little more loved today. Let’s take a journey through some sweet words, thoughtful questions, and gentle memories. Ready? Click Next. 💖</p>
+  <div class="buttons">
+    <button onclick="nextPage()">Next</button>
+  </div>
+</div>
+
+<div class="container hidden" id="page2">
+  <h2>Just a Few Words for You 💕</h2>
+  <p>
+    Iqmat, you have a way of lighting up spaces without even trying. The grace you carry, the way your smile speaks peace, and the sparkle in your eyes – they all tell a story of beauty and strength. Your presence is calming, your laugh – contagious. You’re intelligent, composed, and simply radiant. If I were to list all the ways you're special, I might never stop writing. You're a gentle melody in a noisy world, and getting to know you has been nothing short of a blessing.
+  </p>
+  <div class="buttons">
+    <button onclick="prevPage()">Previous</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+</div>
+
+<div class="container hidden" id="page3">
+  <h2>Let’s Talk About You 💬</h2>
+  <p><em>Answer honestly. Multiple choices allowed. If none fit, write yours below.</em></p>
+  <div id="question-box">
+    <!-- Questions will be injected here -->
+  </div>
+  <div class="buttons">
+    <button onclick="prevQuestion()">Previous Question</button>
+    <button onclick="nextQuestion()">Next Question</button><br>
+    <button onclick="prevPage()">Previous Page</button>
+    <button onclick="nextPage()">Next Page</button>
+  </div>
+</div>
+
+<div class="container hidden" id="page4">
+  <h2>Final Words 💌</h2>
+  <p>
+    Thank you for taking the time to go through this. Whether it made you smile, think, or laugh, that was the goal. You matter, you're seen, you're appreciated. If you'd like to leave a note or message, there's space below:
+  </p>
+  <textarea placeholder="Your message..."></textarea>
+  <div class="buttons">
+    <button onclick="prevPage()">Previous</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+</div>
+
+<div class="container hidden" id="page5">
+  <h2>Thank You ❤️</h2>
+  <p>This is just the beginning of many conversations, many memories, and hopefully... something beautiful.</p>
+  <p>Until then, stay radiant, Iqmat.</p>
+  <div class="buttons">
+    <button onclick="prevPage()">Previous</button>
+  </div>
+</div>
+
+<script>
+  let currentPage = 1;
+  const totalPages = 5;
+
+  function showPage(n) {
+    for (let i = 1; i <= totalPages; i++) {
+      document.getElementById(`page${i}`).classList.add("hidden");
+    }
+    document.getElementById(`page${n}`).classList.remove("hidden");
+    currentPage = n;
+  }
+
+  function nextPage() {
+    if (currentPage < totalPages) showPage(currentPage + 1);
+  }
+
+  function prevPage() {
+    if (currentPage > 1) showPage(currentPage - 1);
+  }
+
+  // Questions logic
+  const questions = [
+    { q: "What’s your dream vacation?", options: ["Paris", "Dubai", "Santorini", "Bali"] },
+    { q: "What type of gifts do you love most?", options: ["Surprise gifts", "Luxury items", "Handmade gifts", "Love letters"] },
+    { q: "What time of the day do you enjoy the most?", options: ["Morning", "Afternoon", "Evening", "Late night"] },
+    { q: "If someone writes you a poem, what do you feel?", options: ["Loved", "Shy", "Excited", "Indifferent"] },
+    { q: "What’s your favorite dessert?", options: ["Cake", "Ice cream", "Fruit salad", "Chocolate"] },
+    { q: "Which flower best matches your personality?", options: ["Rose", "Sunflower", "Lily", "Orchid"] },
+    { q: "Do you prefer texts or voice notes?", options: ["Texts", "Voice notes", "Video calls", "Face to face"] },
+    { q: "What’s your love language?", options: ["Words of affirmation", "Acts of service", "Gift-giving", "Quality time"] },
+    { q: "How do you prefer spending a weekend?", options: ["Out with friends", "Relaxing at home", "Reading", "Exploring new places"] },
+    { q: "What’s one thing that always makes you smile?", options: ["Compliments", "Good food", "Romantic songs", "Cute messages"] },
+    { q: "What's your dream date night?", options: ["Dinner & candles", "Movie night", "Beach walk", "Picnic in the park"] },
+    { q: "What’s your biggest turn-on?", options: ["Confidence", "Gentleness", "Humor", "Kindness"] },
+    { q: "Would you enjoy handwritten letters?", options: ["Yes, deeply", "Maybe", "Not really", "Depends who"] },
+    { q: "Do you enjoy surprises?", options: ["Yes, love them", "Sometimes", "Nope", "Only small ones"] },
+    { q: "How do you like to be comforted?", options: ["Hugs", "Listening ear", "Words", "Silence"] },
+    { q: "Which season fits your mood best?", options: ["Rainy", "Sunny", "Harmattan", "Spring-like"] },
+    { q: "Would you rather be called cute or beautiful?", options: ["Cute", "Beautiful", "Both", "Neither"] },
+    { q: "What’s your favorite kind of compliment?", options: ["Your smile", "Your mind", "Your heart", "Your looks"] },
+    { q: "Do you like slow dancing?", options: ["Yes", "Not sure", "No", "Only on special days"] },
+    { q: "What color makes you feel powerful?", options: ["Red", "Black", "White", "Pink"] }
+  ];
+
+  let currentQuestion = 0;
+
+  function renderQuestion() {
+    const container = document.getElementById("question-box");
+    container.innerHTML = "";
+    const qObj = questions[currentQuestion];
+    const qElem = document.createElement("div");
+    qElem.innerHTML = `<h3>Question ${currentQuestion + 1} of ${questions.length}</h3>
+      <p><strong>${qObj.q}</strong></p>`;
+    qObj.options.forEach(opt => {
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="checkbox" name="q${currentQuestion}"> ${opt}<br>`;
+      qElem.appendChild(label);
+    });
+    const otherInput = document.createElement("textarea");
+    otherInput.placeholder = "Or write your own answer...";
+    qElem.appendChild(otherInput);
+    container.appendChild(qElem);
+  }
+
+  function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      renderQuestion();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      renderQuestion();
+    }
+  }
+
+  // Initialize page and first question
+  renderQuestion();
+</script>
+</body>
+</html>
